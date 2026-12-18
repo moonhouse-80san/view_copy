@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon version="0.2">
+  <title xml:lang="ko">게시글 복사 / TXT 저장</title>
+  <title xml:lang="en">View Copy</title>
+  <description xml:lang="ko">게시글 본문 상단에 '게시글 복사', 'TXT 저장' 버튼을 추가합니다. (게시판 모듈 전용)</description>
+  <description xml:lang="en">Adds copy and save-as-TXT buttons above the post content. (Board module only)</description>
+  <version>1.0.0</version>
+  <date>2026-12-17</date>
+  <author>
+    <name xml:lang="ko">팔공산</name>
+    <name xml:lang="en">팔공산</name>
+  </author>
+  <extra_vars>
+    <var name="use_target" type="select">
+      <title xml:lang="ko">사용 대상</title>
+      <title xml:lang="en">Target</title>
+      <options value="all">
+        <title xml:lang="ko">모든 방문자</title>
+        <title xml:lang="en">Everyone</title>
+      </options>
+      <options value="member">
+        <title xml:lang="ko">로그인 회원만</title>
+        <title xml:lang="en">Members only</title>
+      </options>
+      <options value="admin">
+        <title xml:lang="ko">관리자만</title>
+        <title xml:lang="en">Admin only</title>
+      </options>
+    </var>
+    <var name="include_info" type="select">
+      <title xml:lang="ko">글 정보 포함</title>
+      <title xml:lang="en">Include post info</title>
+      <description xml:lang="ko">제목, 작성자, 작성일, 주소를 본문 위에 함께 넣습니다.</description>
+      <options value="Y">
+        <title xml:lang="ko">포함</title>
+        <title xml:lang="en">Yes</title>
+      </options>
+      <options value="N">
+        <title xml:lang="ko">본문만</title>
+        <title xml:lang="en">No</title>
+      </options>
+    </var>
+    <var name="show_char_count" type="select">
+      <title xml:lang="ko">글자수 표시</title>
+      <title xml:lang="en">Show character count</title>
+      <description xml:lang="ko">게시글 복사 버튼 오른쪽에 본문 글자수(공백 제외)를 표시합니다.</description>
+      <options value="Y">
+        <title xml:lang="ko">표시</title>
+        <title xml:lang="en">Show</title>
+      </options>
+      <options value="N">
+        <title xml:lang="ko">숨김</title>
+        <title xml:lang="en">Hide</title>
+      </options>
+    </var>
+    <var name="btn_align" type="select">
+      <title xml:lang="ko">버튼 정렬</title>
+      <title xml:lang="en">Alignment</title>
+      <options value="right">
+        <title xml:lang="ko">오른쪽</title>
+        <title xml:lang="en">Right</title>
+      </options>
+      <options value="left">
+        <title xml:lang="ko">왼쪽</title>
+        <title xml:lang="en">Left</title>
+      </options>
+    </var>
+  </extra_vars>
+</addon>
