@@ -2,9 +2,9 @@
 <addon version="0.2">
   <title xml:lang="ko">게시글 복사 / TXT 저장</title>
   <title xml:lang="en">View Copy</title>
-  <description xml:lang="ko">게시글 본문 상단에 '게시글 복사', 'TXT 저장', '공유' 버튼을 추가합니다. (게시판 모듈 전용)</description>
-  <description xml:lang="en">Adds copy, save-as-TXT, and share buttons above the post content. (Board module only)</description>
-  <version>1.1.0</version>
+  <description xml:lang="ko">게시글 본문 상단에 '게시글 복사', 'TXT 저장', '공유' 버튼을 추가합니다. 공유는 주소 공유와 파일 공유(TXT) 중 고를 수 있습니다. (게시판 모듈 전용)</description>
+  <description xml:lang="en">Adds copy, save-as-TXT, and share buttons above the post content. The share button offers sharing the URL or the TXT file. (Board module only)</description>
+  <version>1.2.0</version>
   <date>2026-12-25</date>
   <author>
     <name xml:lang="ko">팔공산</name>
@@ -56,8 +56,8 @@
     <var name="show_share" type="select">
       <title xml:lang="ko">공유 버튼 표시</title>
       <title xml:lang="en">Show share button</title>
-      <description xml:lang="ko">공유 버튼을 표시합니다. 모바일 등 시스템 공유를 지원하는 브라우저에서는 공유 시트를 열고, 지원하지 않으면 글 주소를 복사합니다.</description>
-      <description xml:lang="en">Show the share button. Uses the system share sheet where available, otherwise copies the post URL.</description>
+      <description xml:lang="ko">공유 버튼을 표시합니다. 공유 버튼을 누르면 주소 공유(공유 시트 또는 주소 복사)와 파일 공유(TXT 파일) 중 고를 수 있습니다.</description>
+      <description xml:lang="en">Show the share button. Pressing it lets you choose between sharing the URL (share sheet or copy link) and sharing the TXT file.</description>
       <options value="Y">
         <title xml:lang="ko">표시</title>
         <title xml:lang="en">Show</title>
