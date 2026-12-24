@@ -3,7 +3,7 @@ if (!defined('__XE__') && !defined('RX_VERSION')) exit();
 
 /**
  * @file view_copy.addon.php
- * @brief 게시글 상단에 '게시글 복사', 'TXT 저장' 버튼을 추가합니다. (게시판 모듈 전용)
+ * @brief 게시글 상단에 '게시글 복사', 'TXT 저장', '공유' 버튼을 추가합니다. (게시판 모듈 전용)
  */
 
 if ($called_position !== 'after_module_proc' || Context::getResponseMethod() !== 'HTML') {
@@ -51,6 +51,7 @@ $data = [
   'url' => $decode($oDocument->getPermanentUrl()),
   'info' => ($addon_info->include_info ?? 'Y') !== 'N',
   'charCount' => ($addon_info->show_char_count ?? 'Y') !== 'N',
+  'share' => ($addon_info->show_share ?? 'Y') !== 'N',
   'align' => ($addon_info->btn_align ?? '') === 'left' ? 'left' : 'right',
 ];
 
