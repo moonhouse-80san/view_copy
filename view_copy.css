@@ -1,9 +1,28 @@
 .view_copy {
+  --view-copy-menu-bg: #ffffff;
+  --view-copy-menu-fg: #222222;
+  --view-copy-menu-shadow: 0 4px 14px rgba(0, 0, 0, .18);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   margin: 0 0 15px;
+}
+/* 다크모드 — 라이믹스 코어(body.color_scheme_dark)·Oday_horizon(:root[color-theme='dark'])·mh_viewer(html.vrs-dark)·기기 설정 */
+body.color_scheme_dark .view_copy,
+.color_scheme_dark .view_copy,
+:root[color-theme='dark'] .view_copy,
+:root.vrs-dark .view_copy {
+  --view-copy-menu-bg: #23232a;
+  --view-copy-menu-fg: #e8e3d9;
+  --view-copy-menu-shadow: 0 4px 14px rgba(0, 0, 0, .5);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([color-theme='light']):not(.vrs-light) body:not(.color_scheme_light) .view_copy {
+    --view-copy-menu-bg: #23232a;
+    --view-copy-menu-fg: #e8e3d9;
+    --view-copy-menu-shadow: 0 4px 14px rgba(0, 0, 0, .5);
+  }
 }
 .view_copy_right {
   justify-content: flex-end;
@@ -32,6 +51,40 @@
   font-size: 12px;
   opacity: .7;
   white-space: nowrap;
+}
+.view_copy_share_wrap {
+  position: relative;
+  display: inline-flex;
+}
+.view_copy_share_menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(128, 128, 128, .4);
+  border-radius: 6px;
+  background: var(--view-copy-menu-bg);
+  color: var(--view-copy-menu-fg);
+  box-shadow: var(--view-copy-menu-shadow);
+  white-space: nowrap;
+}
+.view_copy_share_menu[hidden] {
+  display: none;
+}
+.view_copy_share_menu button {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  text-align: center;
+  white-space: nowrap;
+}
+.view_copy_share_menu button:hover {
+  background: rgba(128, 128, 128, .15);
 }
 @media print {
   .view_copy {
