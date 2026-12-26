@@ -4,8 +4,8 @@
   <title xml:lang="en">View Copy</title>
   <description xml:lang="ko">게시글 본문 상단에 '게시글 복사', 'TXT 저장', '공유' 버튼을 추가합니다. 공유는 주소 공유와 파일 공유(TXT) 중 고를 수 있습니다. (게시판 모듈 전용)</description>
   <description xml:lang="en">Adds copy, save-as-TXT, and share buttons above the post content. The share button offers sharing the URL or the TXT file. (Board module only)</description>
-  <version>1.2.0</version>
-  <date>2026-12-25</date>
+  <version>1.2.1</version>
+  <date>2026-12-26</date>
   <author>
     <name xml:lang="ko">팔공산</name>
     <name xml:lang="en">팔공산</name>
