@@ -8,21 +8,47 @@
   gap: 6px;
   margin: 0 0 15px;
 }
-/* 다크모드 — 라이믹스 코어(body.color_scheme_dark)·Oday_horizon(:root[color-theme='dark'])·mh_viewer(html.vrs-dark)·기기 설정 */
+/* 다크모드 — 라이믹스 코어(body.color_scheme_dark)·Oday_horizon(:root[color-theme='dark'])·
+   mh_viewer(html.vrs-dark)·각종 테마 신호(html.dark·html.rx-dark·data-theme 등)·기기 설정 */
 body.color_scheme_dark .view_copy,
 .color_scheme_dark .view_copy,
+html.dark .view_copy,
+html.rx-dark .view_copy,
+html.color_scheme_dark .view_copy,
+body.dark .view_copy,
+[data-theme='dark'] .view_copy,
 :root[color-theme='dark'] .view_copy,
-:root.vrs-dark .view_copy {
+:root.vrs-dark .view_copy,
+:root[data-vrs-scheme='dark'] .view_copy {
   --view-copy-menu-bg: #23232a;
   --view-copy-menu-fg: #e8e3d9;
   --view-copy-menu-shadow: 0 4px 14px rgba(0, 0, 0, .5);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([color-theme='light']):not(.vrs-light) body:not(.color_scheme_light) .view_copy {
+  :root:not([color-theme='light']):not(.vrs-light):not(.vrs-cc):not(.mhj-cp-on) body:not(.color_scheme_light) .view_copy {
     --view-copy-menu-bg: #23232a;
     --view-copy-menu-fg: #e8e3d9;
     --view-copy-menu-shadow: 0 4px 14px rgba(0, 0, 0, .5);
   }
+}
+/* mh_viewer(#vrs-app) 안에서는 스킨의 색 변수(--vrs-surface·--vrs-ink)를 따른다 */
+.vrs .view_copy {
+  --view-copy-menu-bg: var(--vrs-surface, #ffffff);
+  --view-copy-menu-fg: var(--vrs-ink, #222222);
+}
+/* mh_viewer 색 설정(html.vrs-cc: 본문 배경·글자색 — 먹색 #1b1b1e, 흰색 등)을 고른 경우
+   테마(라이트/다크)와 상관없이 고른 색을 그대로 따라간다 */
+:root.vrs-cc .vrs .view_copy {
+  --view-copy-menu-bg: var(--vrs-surface, var(--vrs-cc-bg, #ffffff));
+  --view-copy-menu-fg: var(--vrs-ink, var(--vrs-cc-ink, #222222));
+  --view-copy-menu-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+}
+/* mh_justice 왼쪽 색상 선택기(html.mhj-cp-on)로 배경·글자색을 고른 경우
+   (색상 선택기는 #vrs-app 안을 건드리지 않으므로 뷰어 안은 제외) */
+html.mhj-cp-on .view_copy:not(#vrs-app):not(#vrs-app *) {
+  --view-copy-menu-bg: var(--mhj-cp-surface, var(--mhj-cp-bg, #ffffff));
+  --view-copy-menu-fg: var(--mhj-cp-ink, #222222);
+  --view-copy-menu-shadow: 0 4px 14px rgba(0, 0, 0, .35);
 }
 .view_copy_right {
   justify-content: flex-end;
